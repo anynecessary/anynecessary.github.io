@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Akhmedov | Creative Producer & Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent: #0071e3;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-primary);
+        }
+
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 50px 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .hero-avatar-container {
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(0, 113, 227, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-handle {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--accent);
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-handle a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-handle a:hover {
+            opacity: 0.7;
+        }
+
+        .hero-subtitle {
+            font-size: 26px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0077ed;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 50px 100px;
+        }
+
+        .section {
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .experience-card {
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .experience-card:hover::before {
+            opacity: 1;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0071e3 0%, #42a5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-company {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .card-description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .card-stats {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+
+        .skill-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .skill-level {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .footer-handle {
+            font-size: 16px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-handle a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer-handle a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-avatar {
+                width: 140px;
+                height: 140px;
+            }
+
+            .hero-handle {
+                font-size: 18px;
+            }
+            
+            .hero-subtitle {
+                font-size: 20px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+            
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            main {
+                padding: 40px 20px;
+            }
+            
+            .hero {
+                padding: 120px 20px 60px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">Roman Akhmedov</div>
+            <ul class="nav-links">
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#experience">Опыт</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-avatar-container">
+                <img src="https://i.ibb.co/G3HCLRmT/image.jpg" alt="Roman Akhmedov" class="hero-avatar">
+            </div>
+            <div>
+                <div class="hero-badge">Creative Producer & Model</div>
+            </div>
+            <h1>Roman Akhmedov</h1>
+            <p class="hero-handle"><a href="https://t.me/anynecessary" target="_blank">@anynecessary</a></p>
+            <p class="hero-subtitle">Fashion & Video Production</p>
+            <p class="hero-description">
+                С опытом в fashion и видеопродакшене. Работал моделью и креатором в московском шоуруме CORNERY, участвовал в создании визуального контента и съёмках для соцсетей. Имею опыт операторской работы и постановки сцен, понимаю визуальный сторителлинг, композицию и эмоциональную подачу контента.
+            </p>
+            <div class="cta-buttons">
+                <a href="#experience" class="btn btn-primary">Смотреть опыт</a>
+                <a href="https://t.me/anynecessary" target="_blank" class="btn btn-secondary">Написать в Telegram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <h2 class="section-title fade-in">Опыт работы</h2>
+            <div class="experience-grid">
+                <div class="experience-card liquid-glass fade-in">
+                    <div class="card-icon">📱</div>
+                    <h3 class="card-title">Продюсирование аккаунта</h3>
+                    <div class="card-company">Lifestyle Project</div>
+                    <p class="card-description">
+                        Участвовал в развитии lifestyle-аккаунта с 0 до 40 000 подписчиков. Работал над идеями, съёмкой, визуальной подачей и viral-форматами.
+                    </p>
+                    <div class="card-stats">🔥 Ролики с миллионными просмотрами</div>
+                </div>
+
+                <div class="experience-card liquid-glass fade-in">
+                    <div class="card-icon">👔</div>
+                    <h3 class="card-title">Модель и креатор</h3>
+                    <div class="card-company">CORNERY Showroom, Москва</div>
+                    <p class="card-description">
+                        Работал моделью и креатором внутри команды бренда. Участвовал в fashion-съёмках, создании контента и визуальной коммуникации бренда.
+                    </p>
+                </div>
+
+                <div class="experience-card liquid-glass fade-in">
+                    <div class="card-icon">🎬</div>
+                    <h3 class="card-title">Оператор / постановщик</h3>
+                    <div class="card-company">Freelance</div>
+                    <p class="card-description">
+                        Опыт работы на съёмках, понимание cinematic-подачи, композиции, динамики кадра и эмоционального монтажа.
+                    </p>
+                </div>
+
+                <div class="experience-card liquid-glass fade-in">
+                    <div class="card-icon">🎨</div>
+                    <h3 class="card-title">UGC Creator</h3>
+                    <div class="card-company">Harry Cooper, Москва</div>
+                    <p class="card-description">
+                        Работал и создавал UGC-контент для бренда. Создание аутентичного контента для социальных сетей.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <h2 class="section-title fade-in">Навыки</h2>
+            <div class="skills-container">
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">🎥</div>
+                    <div class="skill-name">Видеосъёмка</div>
+                    <div class="skill-level">Съёмка и монтаж коротких вертикальных видео</div>
+                </div>
+
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">✂️</div>
+                    <div class="skill-name">Монтаж</div>
+                    <div class="skill-level">CapCut / Adobe Premiere Pro</div>
+                </div>
+
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">🤖</div>
+                    <div class="skill-name">AI-инструменты</div>
+                    <div class="skill-level">AI-инструменты для контента</div>
+                </div>
+
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">📖</div>
+                    <div class="skill-name">Storytelling</div>
+                    <div class="skill-level">Visual storytelling и cinematic-подача</div>
+                </div>
+
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">💄</div>
+                    <div class="skill-name">Fashion Content</div>
+                    <div class="skill-level">Fashion / lifestyle / aesthetic content</div>
+                </div>
+
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">⚡</div>
+                    <div class="skill-name">Тренды</div>
+                    <div class="skill-level">Работа с трендами соцсетей</div>
+                </div>
+
+                <div class="skill-item liquid-glass fade-in">
+                    <div class="skill-icon">🎭</div>
+                    <div class="skill-name">Работа в кадре</div>
+                    <div class="skill-level">Уверенная работа в кадре и на съёмочной площадке</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-name">Roman Akhmedov</div>
+        <div class="footer-handle"><a href="https://t.me/anynecessary" target="_blank">@anynecessary</a></div>
+        <p>&copy; 2026 Creative Producer & Model. Все права защищены.</p>
+        <p style="margin-top: 10px;">Ho Chi Minh City, Vietnam</p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
